@@ -26,6 +26,10 @@
 - LiteLLM 风格 Provider 配置
 - SQLite
 
+## 第三方与致谢
+
+- **`nanobot/`**：Agent 运行时基于开源项目 [HKUDS/nanobot](https://github.com/HKUDS/nanobot)，以 [MIT License](https://opensource.org/licenses/MIT) 发布。本仓库中的拷贝可能包含课程相关定制与扩展；上游许可全文见 `nanobot/LICENSE`。
+
 ## 仓库结构
 
 ```text
