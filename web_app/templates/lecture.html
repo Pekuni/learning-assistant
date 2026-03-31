@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>讲义学习</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@9.1.6/marked.min.js"></script>
+  <link rel="stylesheet" href="/static/css/style.css?v=20260331-lecture-fix2">
+</head>
+<body class="lecture-body">
+  <header>
+    <h1>讲义学习</h1>
+    <div class="header-right">
+      {% if is_teacher %}
+      <a class="nav-link" href="/teacher">教师工作台</a>
+      {% endif %}
+      <a class="nav-link" href="/">助教对话</a>
+      <span class="user-info">你好，{{ name }}（{{ uid }}）</span>
+      <button class="theme-toggle" id="themeToggle" title="切换深色模式">🌙</button>
+      <a class="logout-btn" href="/logout">退出</a>
+    </div>
+  </header>
+
+  <div class="lecture-layout">
+    <aside class="lecture-slide-panel">
+      <div class="lecture-controls">
+        <label for="lectureSelect">选择讲义（enriched）</label>
+        <select id="lectureSelect"></select>
+        <div class="view-toggle" id="viewToggleWrap" hidden>
+          <span>显示方式</span>
+          <label><input type="radio" name="viewMode" value="png" checked> 页图</label>
+          <label><input type="radio" name="viewMode" value="pdf"> PDF</label>
+        </div>
+        <div class="page-nav">
+          <button type="button" id="btnPrev" disabled>上一页</button>
+          <span id="pageLabel">-- / --</span>
+          <button type="button" id="btnNext" disabled>下一页</button>
+        </div>
+      </div>
+      <div class="slide-viewport" id="slideViewport">
+        <p id="lecturePlaceholder" class="lecture-placeholder">请选择讲义</p>
+        <img id="slideImage" alt="当前页" style="display:none" />
+        <iframe id="pdfFrame" title="PDF" style="display:none"></iframe>
+      </div>
+    </aside>
+
+    <main class="lecture-chat-panel">
+      <div class="lecture-trace-toggle">
+        <label
+          class="lecture-trace-label"
+          title="在回复下方展开模型轮次、工具调用与结果摘要（不写入历史）"
+        >
+          <input type="checkbox" id="showAgentTrace" />
+          显示执行过程（工具调用）
+        </label>
+      </div>
+      <div id="history"></div>
+      <p class="status" id="status"></p>
+      <div id="inputArea">
+        <textarea
+          id="message"
+          placeholder="针对当前页提问（Enter 发送，Shift+Enter 换行）..."
+          rows="1"
+          autocomplete="off"
+        ></textarea>
+        <button id="sendBtn">发送</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/js/lecture.js?v=20260331-lecture-fix2"></script>
+</body>
+</html>

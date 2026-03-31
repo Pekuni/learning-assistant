@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>教师工作台 · 强化学习</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="chat-body teacher-body">
+  <header>
+    <h1>教师工作台</h1>
+    <div class="header-right">
+      <a class="nav-link" href="/">助教对话</a>
+      <a class="nav-link" href="/lecture">讲义学习</a>
+      <span class="user-info">{{ name }}（{{ uid }}）</span>
+      <button class="theme-toggle" id="themeToggle" title="切换深色模式">🌙</button>
+      <a class="logout-btn" href="/logout">退出</a>
+    </div>
+  </header>
+
+  <main class="teacher-main">
+    <section class="teacher-section">
+      <h2>上传资料（PDF）</h2>
+      <p class="teacher-hint">支持教材 PDF、课件 PDF；后台将解析、清洗并增量写入知识库索引（耗时较长，请查看任务状态）。若你在服务器上直接往 <code>data/sources/…/raw</code> 放文件，请用 CLI <code>scan-sources</code> / <code>ingest-changed-sources</code> 维护，与上传通道无关。</p>
+      <div class="teacher-upload-row">
+        <label>类型
+          <select id="materialKind"></select>
+        </label>
+      </div>
+      <div id="dropZone" class="teacher-drop-zone">
+        <p>拖拽 PDF 到此处，或 <label class="teacher-file-label"><input type="file" id="fileInput" accept=".pdf,application/pdf" hidden />点击选择</label></p>
+      </div>
+      <p class="status" id="uploadStatus"></p>
+    </section>
+
+    <section class="teacher-section">
+      <h2>处理任务</h2>
+      <div id="jobsTableWrap" class="teacher-table-wrap"></div>
+    </section>
+
+    <section class="teacher-section">
+      <h2>学生收件箱（请假 / 留言 / 教务）</h2>
+      <p class="teacher-hint">由助教在学生对话中调用工具写入；未读会优先显示。也可让助教执行 <code>list_teacher_inbox</code> 或阅读 <code>data/course/TEACHER_INBOX.md</code>。</p>
+      <p class="teacher-actions">
+        <button type="button" id="btnRefreshNotices">刷新收件箱</button>
+        <label class="teacher-check"><input type="checkbox" id="noticesUnreadOnly" checked /> 仅未读</label>
+      </p>
+      <div id="noticesWrap" class="teacher-table-wrap"></div>
+    </section>
+
+    <section class="teacher-section">
+      <h2>后台学情统计任务</h2>
+      <p class="teacher-hint">数据量大时可在对话中说「后台跑全班统计」；工具 <code>start_background_stats_job</code> 与 <code>get_background_stats_job</code> 会读写本页列表。完成后会在 <code>memory/teachers/…/STATS_NOTIFICATIONS.md</code> 追加一行提示。</p>
+      <p class="teacher-actions">
+        <button type="button" id="btnQueueStatsJob">立即排队生成报表</button>
+        <button type="button" id="btnRefreshStatsJobs">刷新列表</button>
+      </p>
+      <div id="statsJobsWrap" class="teacher-table-wrap"></div>
+      <h3 class="teacher-subh">报告正文</h3>
+      <pre id="statsJobDetail" class="teacher-md-preview teacher-muted">选中上方任务并点「查看报告」</pre>
+    </section>
+
+    <section class="teacher-section">
+      <h2>全班提问概况</h2>
+      <p class="teacher-actions">
+        <button type="button" id="btnRefreshStats">刷新</button>
+        <button type="button" id="btnExportCsv">导出 CSV</button>
+      </p>
+      <div id="statsSummary"></div>
+      <div id="statsRecent" class="teacher-table-wrap"></div>
+    </section>
+
+    <section class="teacher-section">
+      <h2>备忘（考勤/补打卡等）</h2>
+      <div class="teacher-reminder-form">
+        <input type="text" id="remStudentId" placeholder="学号" />
+        <textarea id="remBody" rows="2" placeholder="备忘内容"></textarea>
+        <button type="button" id="btnAddReminder">添加</button>
+      </div>
+      <label class="teacher-check"><input type="checkbox" id="showResolvedReminders" /> 显示已处理</label>
+      <div id="remindersList" class="teacher-reminders"></div>
+    </section>
+  </main>
+
+  <script src="/static/js/teacher.js"></script>
+</body>
+</html>

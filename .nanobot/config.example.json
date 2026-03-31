@@ -1,0 +1,24 @@
+{
+  "agents": {
+    "defaults": {
+      "workspace": "workspace",
+      "model": "deepseek/deepseek-chat",
+      "temperature": 0.3,
+      "maxTokens": 4096,
+      "maxToolIterations": 8,
+      "memoryWindow": 50
+    }
+  },
+  "providers": {
+    "deepseek": {
+      "apiKey": "YOUR_API_KEY",
+      "apiBase": "https://api.deepseek.com"
+    }
+  },
+  "tools": {
+    "exec": {
+      "timeout": 60
+    },
+    "restrictToWorkspace": false
+  }
+}

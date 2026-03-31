@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Environment
+.env
+.venv/
+venv/
+env/
+
+# Sensitive data - NEVER commit
+.nanobot/config.json
+!.nanobot/config.example.json
+.nanobot/students/*
+!.nanobot/students/
+!.nanobot/students/users.example.jsonl
+.nanobot/sessions/
+.nanobot/workspace/memory/
+
+# Student signals / local analytics
+data/course/internal_ux_signals.jsonl
+
+# Data artifacts (large / binary)
+data/vector_db/
+data/processed/
+data/pdfs/_mineru_out/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage
+
+# nanobot submodule internals
+nanobot/.git
